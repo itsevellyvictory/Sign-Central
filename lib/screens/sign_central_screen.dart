@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:signcentral/widgets/illustration_widget.dart';
-import 'package:signcentral/widgets/button.dart'; // garante o import do Button
-import 'package:signcentral/screens/cadastro_screen.dart';
+import 'package:signcentral/widgets/button.dart';
 
+// OBS: O e-mail deveria ficar na mesma tela que os outros dados de input,
+// para facilitar na hora da autenticação. De qualquer forma, estou passando ele como argumento.
 class SignCentralScreen extends StatefulWidget {
   const SignCentralScreen({super.key});
 
@@ -35,22 +36,21 @@ class _SignCentralScreenState extends State<SignCentralScreen> {
     super.dispose();
   }
 
-  // ===== método que o Button vai chamar =====
   void _onContinuePressed() {
     if (!isValidEmail) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Digite um e-mail válido.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Digite um e-mail válido.')));
       return;
     }
 
-    // aqui você decide para onde ir depois do e‑mail válido
-    Navigator.pushReplacementNamed(context, '/cad');
-    // ou: Navigator.pushReplacementNamed(context, '/test');
+    Navigator.pushReplacementNamed(
+      context,
+      '/cad',
+      arguments: emailController
+          .text, //passando o e-mail para autenticação na outra tela.
+    );
   }
-  // ==========================================
 
   @override
   Widget build(BuildContext context) {
@@ -132,10 +132,7 @@ class _SignCentralScreenState extends State<SignCentralScreen> {
 
             const SizedBox(height: 16),
 
-            Button(
-              title: 'Continuar',
-              onPressed: _onContinuePressed, // agora esse método existe
-            ),
+            Button(title: 'Continuar', onPressed: _onContinuePressed),
 
             const SizedBox(height: 24),
 
@@ -144,10 +141,7 @@ class _SignCentralScreenState extends State<SignCentralScreen> {
                 Expanded(child: Divider(color: Colors.grey)),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Text(
-                    'ou',
-                    style: TextStyle(color: Colors.grey),
-                  ),
+                  child: Text('ou', style: TextStyle(color: Colors.grey)),
                 ),
                 Expanded(child: Divider(color: Colors.grey)),
               ],
@@ -171,10 +165,7 @@ class _SignCentralScreenState extends State<SignCentralScreen> {
                 children: [
                   Text(
                     'Cadastrar com Google',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                 ],
               ),
@@ -213,7 +204,7 @@ class _SignCentralScreenState extends State<SignCentralScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    Navigator.pushReplacementNamed(context, '/login');
+                    Navigator.pushReplacementNamed(context, '/sign_in');
                   },
                   child: const Text(
                     'Faça Login',

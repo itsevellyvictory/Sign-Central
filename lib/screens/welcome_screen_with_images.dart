@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:signcentral/widgets/button.dart';
 import 'package:signcentral/widgets/illustration_widget.dart';
 
-// Definição das cores baseadas na imagem
 const Color kPrimaryBlue = Color(0xFF3F6FFF);
 const Color kDarkText = Color(0xFF1E1E1E);
 
@@ -20,13 +19,8 @@ class WelcomeScreenWithImages extends StatelessWidget {
         elevation: 0,
         actions: [
           IconButton(
-            icon: const Icon(
-              Icons.nights_stay_outlined,
-              color: kDarkText,
-            ),
-            onPressed: () {
-              // TODO: alternar tema
-            },
+            icon: const Icon(Icons.nights_stay_outlined, color: kDarkText),
+            onPressed: () {},
           ),
           const SizedBox(width: 8),
         ],
@@ -37,7 +31,6 @@ class WelcomeScreenWithImages extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // --- Logo ---
               Column(
                 children: const [
                   IllustrationWidget(
@@ -48,7 +41,6 @@ class WelcomeScreenWithImages extends StatelessWidget {
                 ],
               ),
 
-              // --- Ilustração Principal ---
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: SizedBox(
@@ -62,7 +54,6 @@ class WelcomeScreenWithImages extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // --- Texto de Chamada ---
               const Text(
                 'Aprenda Libras,\nna palma da sua mão.',
                 textAlign: TextAlign.center,
@@ -77,7 +68,6 @@ class WelcomeScreenWithImages extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // --- Botão principal ---
               Button(
                 title: 'Aprender agora',
                 onPressed: () {
@@ -87,21 +77,16 @@ class WelcomeScreenWithImages extends StatelessWidget {
 
               const SizedBox(height: 10),
 
-              // --- Opção de Login ---
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
                   const Text(
                     'Já tem uma conta? ',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: kDarkText,
-                    ),
+                    style: TextStyle(fontSize: 16, color: kDarkText),
                   ),
                   GestureDetector(
                     onTap: () {
-                      debugPrint('Fazer Login pressionado');
-                      // TODO: navegar para tela de login
+                      Navigator.pushReplacementNamed(context, '/sign_in');
                     },
                     child: const Text(
                       'Faça Login',
